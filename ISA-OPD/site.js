@@ -1,3 +1,19 @@
+const menuToggle = document.querySelector('.menu-toggle');
+const sectionLinks = document.querySelector('#section-links');
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => {
+  menuToggle.setAttribute('aria-expanded', String(menuToggle.getAttribute('aria-expanded') !== 'true'));
+});
+sectionLinks.addEventListener('click', event => {
+  if (event.target.closest('a')) menuToggle.setAttribute('aria-expanded', 'false');
+});
+menuToggle.closest('nav').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  }
+});
+
 const viewer = document.querySelector('#viewer');
 const image = document.querySelector('#large-image');
 const original = document.querySelector('#original');

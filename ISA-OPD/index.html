@@ -18,12 +18,14 @@
   <meta name="citation_author" content="Wu, Zhijing">
   <meta name="citation_publication_date" content="2026/11/01">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.01987">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=0073b23e53">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="stylesheet" href="../race/css/fonts.css">
+  <link rel="stylesheet" href="style.css?v=4a1ca457f5">
   <link rel="stylesheet" href="experiments.css">
   <link rel="stylesheet" href="trajectory.css">
   <link rel="stylesheet" href="benchmark-overview.css">
-  <script src="site.js" defer></script>
+  <script src="site.js?v=50ee35a77a" defer></script>
   <script src="benchmarks.js" defer></script>
   <script src="benchmark-overview.js" defer></script>
   <script src="search-efficiency.js" defer></script>
@@ -35,40 +37,73 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top"><img src="assets/isa-fish.png" width="46" height="32" alt="">ISA-Distill</a>
-    <div class="navlinks"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#case-study">Case study</a><a href="#citation">Citation</a></div>
+    <a class="brand" href="#top"><img src="assets/favicon.png?v=0073b23e53" width="40" height="40" alt="">ISA-Distill</a>
+    <button class="menu-toggle" type="button" aria-controls="section-links" aria-expanded="false" hidden>Sections <span aria-hidden="true">☰</span></button>
+    <div class="navlinks" id="section-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#case-study">Case study</a><a href="#citation">Citation</a></div>
   </nav>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="page-title">
     <div class="hero-inner wrap">
-      <img class="hero-fish" src="assets/isa-fish.png" width="640" height="451" alt="A blue fish wearing a scholar’s cap and reading a notebook">
-      <p class="dateline"><span><a href="https://arxiv.org/abs/2611.01987">arXiv:2611.01987</a></span><span>November 2026</span></p>
-      <h1 id="page-title">Same Trajectory,<br><em>Different Knowledge</em><span class="sr">:</span>
-        <small>Information-State-Aware <span style="white-space: nowrap">On-Policy</span> Distillation for Search Agents</small></h1>
-      <p class="authors"><a href="https://bitminhaosun.github.io/">Minhao Sun<sup>1</sup></a> <span>Xian-Ling Mao<sup>1,†</sup></span> <span>Eric Tao<sup>2</sup></span> <span>Zi-Ao Ma<sup>1</sup></span> <span>Zhijing Wu<sup>1</sup></span></p>
-      <p class="affils"><span><sup>1</sup> Beijing Institute of Technology</span><span><sup>2</sup> Huawei</span></p>
-      <p class="authornote">† Corresponding author</p>
-      <div class="actions">
-        <a class="button primary" href="https://arxiv.org/pdf/2611.01987"><span aria-hidden="true" class="file-icon"></span>Read paper</a>
-        <a class="button" href="https://huggingface.co/sunminhao/ISAOPD-Qwen2.5-3B" aria-label="Qwen2.5-3B model weights on Hugging Face">3B weights</a>
-        <a class="button" href="#results">Experiments</a>
-        <a class="button" href="https://github.com/BITMinhaoSun/ISAOPD"><span aria-hidden="true" class="code-icon">‹/›</span>GitHub</a>
-        <a class="button" href="#citation"><span aria-hidden="true" class="code-icon">{ }</span>BibTeX</a>
+      <div class="paper-id">
+        <p class="dateline"><a href="https://arxiv.org/abs/2611.01987">arXiv 2611.01987</a><span>cs.IR</span><span>November 2026</span></p>
+        <h1 id="page-title">Same Trajectory,<br><em>Different Knowledge</em><span class="sr">:</span>
+          <small>Information-State-Aware <span class="term">On-Policy</span> Distillation for Search Agents</small></h1>
+        <p class="hero-hook">A search can be useful to a student even when its teacher already knows the answer. ISA-Distill adjusts feedback to <strong>what the student can recover before acting.</strong></p>
+        <p class="authors"><a href="https://bitminhaosun.github.io/">Minhao Sun<sup>1</sup></a> <span>Xian-Ling Mao<sup>1,†</sup></span> <span>Eric Tao<sup>2</sup></span> <span>Zi-Ao Ma<sup>1</sup></span> <span>Zhijing Wu<sup>1</sup></span></p>
+        <p class="affils"><span><sup>1</sup> Beijing Institute of Technology</span><span><sup>2</sup> Huawei</span></p>
+        <p class="authornote">† Corresponding author</p>
+        <div class="actions">
+          <a class="button primary" href="https://arxiv.org/pdf/2611.01987"><span aria-hidden="true" class="file-icon"></span>Read paper</a>
+          <a class="button" href="https://huggingface.co/sunminhao/ISAOPD-Qwen2.5-3B" aria-label="Qwen2.5-3B model weights on Hugging Face">Hugging Face · 3B</a>
+          <a class="button" href="#results">Results</a>
+          <a class="button" href="https://github.com/BITMinhaoSun/ISAOPD"><span aria-hidden="true" class="code-icon">‹/›</span>GitHub</a>
+          <a class="button" href="#citation"><span aria-hidden="true" class="code-icon">{ }</span>BibTeX</a>
+        </div>
       </div>
+      <aside class="teacher-demo" aria-labelledby="teacher-demo-title">
+        <header class="demo-head">
+          <img src="assets/isa-owl.webp" width="480" height="480" alt="The ISA-Distill owl uncovering a fact on a flashcard">
+          <h2 id="teacher-demo-title">One action,<br><em>two teacher views.</em></h2>
+        </header>
+        <div class="demo-context">
+          <p><span>Question</span>Where was A’s father born?</p>
+          <p><span>Student action</span>Search for the identity of A’s father.</p>
+        </div>
+        <fieldset class="demo-views">
+          <legend>Choose a teacher view</legend>
+          <input class="sr" type="radio" name="teacher-view" id="evidence-view" checked>
+          <label for="evidence-view">Evidence seeking</label>
+          <input class="sr" type="radio" name="teacher-view" id="fact-view">
+          <label for="fact-view">Fact use</label>
+          <div class="view-scene">
+            <div class="relation" aria-hidden="true"><b>A</b><span>father</span><b class="fact-node"><i class="masked">?</i><i class="revealed">B</i></b></div>
+            <p class="masked">The identity is <strong>masked</strong>. The teacher scores how the search helps establish who A’s father is.</p>
+            <p class="revealed">The teacher is <strong>given B’s identity</strong>. It scores the same search with the missing relation already supplied.</p>
+          </div>
+        </fieldset>
+      </aside>
     </div>
   </section>
-  <div class="wrap">
+  <div class="metrics wrap" role="group" aria-label="Evaluation at a glance">
+    <dl>
+      <div><dt>QA benchmarks</dt><dd>7</dd></div>
+      <div><dt>Evaluation questions</dt><dd>51,713</dd></div>
+      <div><dt>3B macro-average EM</dt><dd>43.9<span>%</span></dd></div>
+      <div><dt>7B macro-average EM</dt><dd>48.0<span>%</span></dd></div>
+    </dl>
+  </div>
+  <div class="wrap overview-wrap">
+    <section class="overview section" id="overview" aria-labelledby="overview-title">
+      <div class="column-heading"><p class="kicker">Overview</p><h2 id="overview-title">When does a search deserve credit?</h2></div>
+      <div class="prose"><p>A teacher can follow the same reasoning steps as a student and still know more. If the teacher already knows a missing fact, it may give too little credit to a search that helps the student establish it.</p><p><strong>Information-State-Aware Distillation (ISA-Distill)</strong> estimates whether the student can recover a focal fact from its saved pre-action context. It uses that estimate to balance feedback on finding evidence and feedback on using known facts. Across seven question-answering benchmarks, the approach improves average exact match at both 3B and 7B scales.</p></div>
+    </section>
     <section class="feature" aria-labelledby="framework-title">
       <div class="plate-heading"><h2 id="framework-title">ISA-Distill at a glance</h2><a class="enlarge" href="assets/framework.png" data-enlarge aria-label="Enlarge the framework diagram"><span aria-hidden="true">⛶</span> Enlarge</a></div>
       <figure>
         <a href="assets/framework.png" data-enlarge aria-label="View the full-size ISA-Distill framework diagram"><img src="assets/framework.png" width="2400" height="961" alt="A masked probe estimates how well the student can recover a focal fact. Its score weights two views of the same action, which adjust credit in the student update."></a>
         <figcaption><strong>One action, two teacher views.</strong> The student’s estimated recoverability weights fact-use and evidence-seeking feedback on the same sampled action. The mixture adjusts outcome-based credit.</figcaption>
       </figure>
-    </section>
-    <section class="overview section" id="overview" aria-labelledby="overview-title">
-      <div class="column-heading"><p class="kicker">Overview</p><h2 id="overview-title">When does a search deserve credit?</h2></div>
-      <div class="prose"><p>A teacher can follow the same reasoning steps as a student and still know more. If the teacher already knows a missing fact, it may give too little credit to a search that helps the student establish it.</p><p><strong>Information-State-Aware Distillation (ISA-Distill)</strong> estimates whether the student can recover a focal fact from its saved pre-action context. It uses that estimate to balance feedback on finding evidence and feedback on using known facts. Across seven question-answering benchmarks, the approach improves average exact match at both 3B and 7B scales.</p></div>
     </section>
   </div>
   <section class="tint section" id="method" aria-labelledby="method-title">
@@ -455,7 +490,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/isa-fish.png" alt="" width="40" height="28">ISA-Distill</a><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/favicon.png?v=0073b23e53" alt="" width="40" height="40">ISA-Distill</a><a href="#top">Back to top</a></div></footer>
 <dialog id="viewer" aria-label="Enlarged paper figure"><div class="dialog-tools"><a href="assets/framework.png" id="original">Open original image</a><button type="button" id="close">Close</button></div><img alt="" id="large-image"></dialog>
 </body>
 </html>

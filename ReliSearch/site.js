@@ -121,3 +121,23 @@ if (navigator.clipboard?.writeText) {
     reset = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 3000);
   });
 }
+
+const sectionLinks = Array.from(document.querySelectorAll('.nav-links a'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+})).reverse();
+
+function highlightReadingSection() {
+  const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = atPageEnd ? sectionLinks[0] : sectionLinks.find(({ section }) =>
+    section.getBoundingClientRect().top <= window.innerHeight * .35
+  );
+  for (const entry of sectionLinks) {
+    if (entry === active) entry.link.setAttribute('aria-current', 'location');
+    else entry.link.removeAttribute('aria-current');
+  }
+}
+
+highlightReadingSection();
+window.addEventListener('scroll', highlightReadingSection, { passive: true });
+window.addEventListener('resize', highlightReadingSection);

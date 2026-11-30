@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faf9">
+  <meta name="theme-color" content="#faf8f4">
   <title>ReliSearch · Search When Needed, Proceed When Reliable</title>
   <meta name="description" content="ReliSearch uses the reliability of intermediate conclusions to teach a language model when to search. Explore seven QA benchmarks, backbone comparisons, reward ablations, and a MuSiQue case study.">
   <link rel="canonical" href="https://bitminhaosun.github.io/ReliSearch/">
@@ -19,15 +19,15 @@
   <meta name="citation_publication_date" content="2026/10/30">
   <meta name="citation_arxiv_id" content="2610.41738">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.41738">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="assets/favicon.png?v=d4f712d6aa" sizes="64x64" type="image/png">
+  <link rel="stylesheet" href="site.css?v=2030a9d6c5">
   <link rel="stylesheet" href="bench-explorer.css">
   <link rel="stylesheet" href="experiment.css">
   <link rel="stylesheet" href="case.css">
   <script src="bench-explorer.js" defer></script>
   <script src="experiment.js" defer></script>
   <script src="case.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=d44161be35" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#overview">Skip to overview</a>
@@ -40,33 +40,56 @@
 
   <header class="site-header">
     <nav class="wrap nav" aria-label="Page navigation">
-      <a class="brand" href="#top"><img src="assets/blue-fish.webp" width="34" height="34" alt="">ReliSearch</a>
+      <a class="brand" href="#top"><img src="assets/favicon.png?v=d4f712d6aa" width="34" height="34" alt="">ReliSearch</a>
       <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Experiments</a><a href="#case-study">Case study</a><a href="#citation">Citation</a></div>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="paper-title">
-      <div class="hero-inner">
-        <div class="lockup"><a class="icon-download" href="assets/relisearch-icon.png" aria-label="Open the full-resolution ReliSearch blue fish icon"><img src="assets/blue-fish.webp" alt="" width="96" height="96"></a><div><p class="project-name">Reli<span>Search</span></p><a class="preprint" href="https://arxiv.org/abs/2610.41738">arXiv preprint · October 2026</a></div></div>
-        <h1 id="paper-title">Search When Needed,<br><em>Proceed When Reliable</em><span class="subtitle">Metacognitive Reliability Supervision for Efficient Agentic Search</span></h1>
-        <p class="authors"><a href="https://bitminhaosun.github.io/">Minhao Sun</a><span>Zhijing Wu<a class="author-symbol" href="mailto:zhijingwu@bit.edu.cn" aria-label="Email Zhijing Wu, corresponding author">*</a></span><span>Xian-Ling Mao</span></p>
-        <p class="affiliation">Beijing Institute of Technology <span aria-hidden="true">·</span> <span>Beijing, China</span></p>
-        <p class="correspondence">* Corresponding author</p>
-        <div class="resources">
-          <a class="button primary" href="https://arxiv.org/pdf/2610.41738"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Read paper</a>
-          <a class="button" href="https://github.com/BITMinhaoSun/ReliSearch"><svg aria-hidden="true"><use href="#repo-icon"/></svg>GitHub</a>
-          <a class="button" href="https://huggingface.co/sunminhao/ReliSearch-Qwen2.5-7B" aria-label="Qwen2.5-7B weights on Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Qwen2.5-7B weights</a>
-          <a class="button" href="#results">Explore experiments</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <a class="preprint" href="https://arxiv.org/abs/2610.41738">arXiv 2610.41738 · October 2026</a>
+          <div class="lockup">
+            <p class="project-name">Reli<span>Search</span></p>
+            <a class="icon-download" href="assets/relisearch-icon.png" aria-label="View the ReliSearch otter holding a confidence gauge"><img src="assets/reli-otter.webp" width="96" height="96" alt=""></a>
+          </div>
+          <h1 id="paper-title">Search When Needed,<br><em>Proceed When Reliable</em><span class="subtitle">Metacognitive Reliability Supervision for Efficient Agentic Search</span></h1>
+          <p class="authors"><a href="https://bitminhaosun.github.io/">Minhao Sun</a><span>Zhijing Wu<a class="author-symbol" href="mailto:zhijingwu@bit.edu.cn" aria-label="Email Zhijing Wu, corresponding author">*</a></span><span>Xian-Ling Mao</span></p>
+          <p class="affiliation">Beijing Institute of Technology · Beijing, China</p>
+          <p class="correspondence">* Corresponding author</p>
+          <div class="resources">
+            <a class="button primary" href="https://arxiv.org/pdf/2610.41738"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper (PDF)</a>
+            <a class="button" href="https://github.com/BITMinhaoSun/ReliSearch"><svg aria-hidden="true"><use href="#repo-icon"/></svg>Code</a>
+            <a class="button" href="https://huggingface.co/sunminhao/ReliSearch-Qwen2.5-7B" aria-label="Qwen2.5-7B checkpoint on Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Hugging Face · 7B</a>
+            <a class="button" href="#citation"><svg aria-hidden="true"><use href="#cite-icon"/></svg>BibTeX</a>
+          </div>
         </div>
+        <figure class="hero-chart" aria-labelledby="allocation-title">
+          <figcaption>
+            <span class="chart-context">Controlled evaluation · Qwen2.5-7B</span>
+            <h2 id="allocation-title">Search calls per question</h2>
+          </figcaption>
+          <div class="chart-group">
+            <h3>Natural Questions <span>Single-hop</span></h3>
+            <div class="chart-row"><span>HiPRAG</span><span class="bar-track" aria-hidden="true"><i style="--calls:1.31"></i></span><b>1.31</b></div>
+            <div class="chart-row chart-ours"><span>ReliSearch</span><span class="bar-track" aria-hidden="true"><i style="--calls:1.09"></i></span><b>1.09</b></div>
+          </div>
+          <div class="chart-group">
+            <h3>MuSiQue <span>Multi-hop</span></h3>
+            <div class="chart-row"><span>HiPRAG</span><span class="bar-track" aria-hidden="true"><i style="--calls:2.27"></i></span><b>2.27</b></div>
+            <div class="chart-row chart-ours"><span>ReliSearch</span><span class="bar-track" aria-hidden="true"><i style="--calls:2.43"></i></span><b>2.43</b></div>
+          </div>
+          <a class="chart-link" href="#results">Explore all seven benchmarks</a>
+        </figure>
       </div>
     </section>
 
     <div class="metrics">
-      <dl class="wrap stats">
-        <div><dt>Average CEM on 7 QA benchmarks</dt><dd>69.3<span>%</span></dd></div>
+      <dl class="wrap stats" aria-label="Headline results for Qwen2.5-7B">
+        <div><dt>Average CEM across seven benchmarks</dt><dd>69.3<span>%</span></dd></div>
         <div><dt>CEM gain over HiPRAG</dt><dd>+2.1 <span>pts</span></dd></div>
-        <div><dt>Search calls vs. HiPRAG, controlled 7B</dt><dd>−6.8<span>%</span></dd></div>
+        <div><dt>Search calls vs. HiPRAG in the controlled run</dt><dd>−6.8<span>%</span></dd></div>
       </dl>
     </div>
 
