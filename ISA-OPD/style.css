@@ -40,8 +40,6 @@ p, figure, h1, h2, h3, dl, dd { margin: 0; }
     radial-gradient(ellipse at 95% 60%, rgb(222 215 198 / 30%), transparent 42%), var(--paper);
 }
 .hero-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(325px, 1fr); align-items: center; gap: clamp(2.25rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
-.hero-mascot { display: block; justify-self: center; width: min(100%, 18.75rem); cursor: zoom-in; }
-.hero-mascot img { width: 100%; }
 .dateline, .kicker, .demo-context span, .demo-views legend { font: 550 .83rem/1.5 "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .035em; }
 .dateline { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; color: var(--muted); }
 .dateline a { color: var(--accent); }
@@ -75,7 +73,9 @@ sup { font-size: .67em; vertical-align: super; }
   background: radial-gradient(ellipse at 100% 0%, #424363 0%, transparent 62%), #222336;
   box-shadow: inset 0 1px 0 #ffffff20, 0 16px 36px -22px #262441a6;
 }
-.demo-head { padding-bottom: 1rem; }
+.demo-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: 1rem; }
+.demo-head .hero-mascot { order: 1; flex: none; width: clamp(6.75rem, 11vw, 9.5rem); cursor: zoom-in; }
+.demo-head img { width: 100%; height: auto; }
 .demo-head h2 { color: #fff; font: 500 clamp(1.9rem, 2.8vw, 2.35rem)/.99 var(--serif); letter-spacing: -.04em; }
 .demo-head h2 em { color: #d3c5ff; }
 .demo-context { padding: .9rem 0; border-block: 1px solid #ffffff29; }
@@ -147,14 +147,8 @@ dialog::backdrop { background: #102128cf; }
 .dialog-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .55rem; }
 .dialog-tools button { padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); }
 dialog img { width: auto; max-height: 78vh; margin: auto; object-fit: contain; }
-@media (min-width: 901px) {
-  .teacher-demo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 5rem); }
-  .demo-views { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
-  .demo-context { border-bottom: 0; padding-bottom: 0; }
-}
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
-  .hero-mascot { width: min(100%, 16.5rem); }
   .teacher-demo { width: min(100%, 42rem); }
   .view-scene p { min-height: 0; }
   .hero-hook { max-width: 60ch; }
