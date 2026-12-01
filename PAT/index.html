@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAT</title>
+  <meta name="description" content="PAT — Coming soon">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="canonical" href="https://bitminhaosun.github.io/PAT/">
+  <link rel="icon" href="../assets/pat-64.png?v=2" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../styles.css?v=fe2b340e85">
+  <style>
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+    }
+    main {
+      width: min(37rem, calc(100% - 3rem));
+      margin: 0 auto;
+      padding: 3rem 0;
+    }
+    .project-icon {
+      --pat-image: url("../assets/pat.png");
+      display: flex;
+      width: fit-content;
+      margin-bottom: 1.25rem;
+      cursor: zoom-in;
+    }
+    h1 { font-size: clamp(2.4rem, 8vw, 3.75rem); }
+    .release-status {
+      margin: 1rem 0 2rem;
+      font: italic 1.4rem/1.5 Georgia, "Times New Roman", serif;
+      color: var(--accent);
+    }
+    .paper-links {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <main id="pat">
+    <a class="project-icon pat-icon" href="../assets/pat.png" aria-label="View the full-size PAT mascot"><img src="../assets/pat.png" width="128" height="128" alt="PAT chameleon with a personalized speech bubble"></a>
+    <h1>PAT</h1>
+    <p class="release-status">Coming soon</p>
+    <nav class="paper-links" aria-label="Project links">
+      <a href="https://github.com/BITMinhaoSun/PAT">GitHub</a>
+      <a href="https://huggingface.co/sunminhao/Pat">Hugging Face</a>
+    </nav>
+  </main>
+</body>
+</html>
