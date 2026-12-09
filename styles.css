@@ -36,6 +36,8 @@ nav a { color: var(--body); }
 .portrait { display: block; width: 164px; height: auto; border-radius: 3px; background: #fff; box-shadow: 0 2px 12px #243d2810; }
 .profile-name { margin: 22px 0 3px; color: var(--ink); font-size: 17px; font-weight: 600; }
 .affiliation { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.education { display: grid; grid-template-columns: max-content auto; gap: 2px 12px; margin: 10px 0 0; font-size: 13px; }
+.education dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .profile-links { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; font-size: 13px; }
 .profile-links span { margin-left: 4px; }
 .eyebrow { margin: -4px 0 14px; color: var(--accent); font-size: 10px; font-weight: 650; letter-spacing: 2px; text-transform: uppercase; }
@@ -80,6 +82,7 @@ h2 { margin: 0; color: var(--ink); font: 400 25px/1.3 Georgia, "Times New Roman"
 }
 .authors { margin: 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
 .authors strong { color: var(--ink); border-bottom: 1px solid #93aa9f; }
+.authors strong, .author-details strong { white-space: nowrap; }
 .paper-description { margin: 12px 0 18px; font-size: 1rem; line-height: 1.55; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .paper-links a { display: inline-flex; align-items: center; font-size: .875rem; font-weight: 550; line-height: 1.5; padding: 5px 10px; border: 1px solid #bfcfc5; border-radius: 5px; }
@@ -116,7 +119,8 @@ footer { flex-wrap: wrap; }
   .profile { position: static; display: flex; gap: 24px; align-items: center; margin-bottom: 40px; }
   .portrait { width: 98px; flex-shrink: 0; }
   .profile-name { margin: 0 0 4px; font-size: 16px; }
-  .affiliation { font-size: 12px; }
+  .affiliation, .education { font-size: 12px; }
+  .education { margin-top: 6px; gap: 0 8px; }
   .desktop-break { display: none; }
   .profile-links { margin-top: 13px; gap: 4px; font-size: 12px; }
   .eyebrow { font-size: 9px; margin-bottom: 12px; }
@@ -128,6 +132,7 @@ footer { flex-wrap: wrap; }
   footer { margin-top: 48px; }
 }
 @media (max-width: 480px) {
+  :is(#searchart, #mmsearchart) .paper-links a { flex: 1 0 40%; justify-content: center; }
   .experience-identity { grid-template-columns: 57px minmax(0,1fr); gap: 2px 13px; }
   .employer-mark { grid-row: 1/3; height: 54px; padding-right: 11px; }
   .experience-date { grid-column: 2; grid-row: 2; font-size: .8rem; }
