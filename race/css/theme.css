@@ -72,11 +72,11 @@
 .hero__id { container-type: inline-size; }
 .hero__overline {
   margin: 0 0 14px;
-  display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px 6px 10px; border-radius: 999px;
-  background: rgb(255 255 255 / .76); border: 1px solid var(--card-border); box-shadow: var(--shadow-1); color: var(--ink-2);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px;
+  background: var(--ra); color: #fff; box-shadow: var(--shadow-1);
+  font: 700 .9375rem/1.4 var(--font-text); text-transform: none; letter-spacing: normal;
 }
-.hero__overline::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--grad-race); box-shadow: 0 0 0 3px rgb(36 110 155 / .14); }
+.hero__overline span { font-size: 1.25rem; line-height: 1; }
 
 .hero__lockup { display: flex; align-items: center; gap: 2.2cqi; }
 .hero__lockup .wordmark--xl { position: relative; flex: none; width: fit-content; padding-bottom: .09em; font-size: clamp(3.8rem, 20cqi, 8.8rem); }
@@ -613,7 +613,7 @@
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
-  .hero__overline { font-size: .64rem; padding: 6px 11px 6px 9px; }
+  .hero__overline { font-size: .875rem; padding: 7px 14px 7px 11px; }
   .hero__hook { font-size: .92rem; padding: 10px 13px; }
   .tldr { padding: 16px; }
   .tldr__chain { flex-wrap: wrap; justify-content: flex-start; gap: 5px; }
