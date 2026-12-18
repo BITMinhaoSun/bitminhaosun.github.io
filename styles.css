@@ -136,6 +136,8 @@ footer { flex-wrap: wrap; }
   footer { margin-top: 48px; }
 }
 @media (max-width: 480px) {
+  #race .paper-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  #race .paper-meta > span + span { border-left: 0; padding-left: 0; }
   :is(#searchart, #mmsearchart) .paper-links a { flex: 1 0 40%; justify-content: center; }
   .experience-identity { grid-template-columns: 57px minmax(0,1fr); gap: 2px 13px; }
   .employer-mark { grid-row: 1/3; height: 54px; padding-right: 11px; }
