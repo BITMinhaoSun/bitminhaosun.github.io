@@ -9,25 +9,21 @@
   <link rel="canonical" href="https://bitminhaosun.github.io/PAT/">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/pat-64.png">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
   <link rel="stylesheet" href="method.css">
   <link rel="stylesheet" href="results.css">
   <script defer src="method.js"></script>
   <script defer src="results.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></symbol>
     <symbol id="icon-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.5V20c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 5.9 0C17.2 4.6 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.6c0 .3.2.7.8.5A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-    <symbol id="icon-quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.7 4C4.6 5.7 2 9.4 2 15a4.1 4.1 0 1 0 8.2 0c0-2.6-2.3-4.3-4.5-4 1-2.5 2.6-4 5.6-5.1zm11.2 0c-6.1 1.7-8.7 5.4-8.7 11a4.1 4.1 0 1 0 8.2 0c0-2.6-2.3-4.3-4.5-4 1-2.5 2.6-4 5.6-5.1z"/></symbol>
     <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="icon-open" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11"/></symbol>
     <symbol id="icon-forward" viewBox="0 0 32 16"><path d="M1 8h29m-6-6 6 6-6 6"/></symbol>
-    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="icon-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
     <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6"/></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.5a1.4 1.4 0 0 1 2-1.2L21 11a1.3 1.3 0 0 1 0 2L8 20.7a1.4 1.4 0 0 1-2-1.2Z"/></symbol>
     <symbol id="icon-pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
@@ -44,7 +40,7 @@
         <a href="#method">Method</a>
         <a href="#examples">Examples</a>
         <a href="#results">Results</a>
-        <a href="#bibtex">BibTeX</a>
+        <a href="#contributions">Contributions</a>
       </nav>
       <a class="repo" href="https://github.com/BITMinhaoSun/PAT" target="_blank" rel="noopener" aria-label="PAT on GitHub"><svg class="ico"><use href="#icon-github"/></svg>GitHub<svg class="ico"><use href="#icon-open"/></svg></a>
       <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
@@ -66,10 +62,8 @@
           </ul>
           <div class="affils"><span><sup>1</sup> Beijing Institute of Technology</span><span><sup>2</sup> Zhejiang University</span><span><sup>†</sup> Corresponding author</span></div>
           <div class="actions">
-            <a class="action primary" id="paper" href="#abstract"><svg class="ico"><use href="#icon-document"/></svg><span>Abstract</span></a>
-            <a class="action" href="https://github.com/BITMinhaoSun/PAT" target="_blank" rel="noopener" title="PAT source code"><svg class="ico"><use href="#icon-github"/></svg>GitHub</a>
+            <a class="action primary" href="https://github.com/BITMinhaoSun/PAT" target="_blank" rel="noopener" title="PAT source code"><svg class="ico"><use href="#icon-github"/></svg>GitHub</a>
             <a class="action" href="https://huggingface.co/sunminhao/Pat" target="_blank" rel="noopener" title="PAT on Hugging Face"><span class="hug" aria-hidden="true">🤗</span> Hugging Face</a>
-            <a class="action" href="#bibtex"><svg class="ico"><use href="#icon-quote"/></svg>BibTeX</a>
           </div>
         </div>
         <aside class="takeaway" aria-labelledby="core-title">
@@ -433,29 +427,17 @@
 </div>
       </div>
     </section>
-    <section class="section container" id="abstract" aria-labelledby="paper-heading">
-      <div class="headline">
-        <p class="eyebrow">04 <i></i> Paper</p>
-        <h2 id="paper-heading">Abstract</h2>
-      </div>
-      <div class="paper-content">
-        <p class="abstract">Personalized Large Language Models (LLMs) aim to align model outputs with individual preferences, personal information, and prior interactions. Persona-embedding methods support this goal by encoding historical interactions, explicit persona statements, or both into continuous representations that condition a frozen LLM. Existing approaches, however, often optimize the persona embedder only indirectly through the LLM's response-generation loss, without an objective that explicitly constrains the representations to preserve persona-relevant information. Moreover, a frozen LLM is not explicitly trained to interpret the learned continuous embeddings. We propose <strong>Persona-Augmented Training</strong> (PAT), which comprises two training components and one inference-time mechanism. Contrastive History-Response Pretraining directly trains query-conditioned persona representations, while Omni-persona Character Recognition trains the LLM to recover their fine-grained persona information. PASTA-based Attention Steering increases the relative attention assigned to persona tokens during inference. We evaluate PAT with three LLM backbones on Multi-Session Chat (MSC) and conduct complementary response-ranking and personalized-generation experiments using data from ConvAI2 and LaMP. On MSC, PAT obtains higher mean scores than the compared methods on most reported automatic metrics and all four human-evaluation dimensions. Experiments on LaMP assess PAT's applicability beyond dialogue.</p>
-        <aside class="contributions">
-          <h3>Contributions</h3>
-          <h4>Learning to encode and read a persona</h4>
+    <section class="section container" id="contributions" aria-labelledby="contributions-heading">
+      <h2 class="eyebrow" id="contributions-heading">04 <i></i> Contributions</h2>
+      <div class="contributions">
+        <article>
+          <h3>Learning to encode and read a persona</h3>
           <p>PAT gives the encoder feedback about response relevance and teaches the LLM to recover facts from the resulting representation.</p>
-          <h4>Testing the role of personal information</h4>
+        </article>
+        <article>
+          <h3>Testing the role of personal information</h3>
           <p>Generation experiments evaluate the two training stages. In ConvAI2 response ranking, matching a persona to the right speaker improves ranking even when dialogue history stays fixed.</p>
-        </aside>
-      </div>
-      <div id="bibtex">
-        <div class="bib-head"><h2>BibTeX</h2><button class="action" id="copy"><svg class="ico"><use href="#icon-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
-        <pre tabindex="0"><code>@unpublished{sunPAT,
-  title  = {{PAT}: Persona-Augmented Training for Personalized {LLMs}},
-  author = {Sun, Minhao and Liu, Dongshuo and Wu, Zhijing and
-            Wang, Xingbo and Yuan, Yan and Mao, Xian-Ling},
-  note   = {Manuscript}
-}</code></pre>
+        </article>
       </div>
     </section>
   </main>
@@ -463,7 +445,6 @@
     <div class="container">
       <a class="brand" href="#top"><img src="assets/pat-64.png" width="38" height="38" alt="">PAT</a>
       <a href="https://bitminhaosun.github.io/">Minhao Sun <svg class="ico"><use href="#icon-open"/></svg></a>
-      <a id="paper-footer" href="#abstract">Abstract</a>
       <a href="https://github.com/BITMinhaoSun/PAT">GitHub</a>
       <a href="https://huggingface.co/sunminhao/Pat">Hugging Face</a>
       <a href="#top" class="back">Back to top <svg class="ico"><use href="#icon-up"/></svg></a>

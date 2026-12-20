@@ -27,7 +27,7 @@
     const end = scrollY >= size-4;
     $('.bar').style.setProperty('--reading', Math.min(1, Math.max(0, scrollY / size)));
     const visible = sections.filter(s => s.getBoundingClientRect().top < Math.max(135, innerHeight*.23));
-    const current = end ? 'bibtex' : visible.at(-1)?.id;
+    const current = (end ? sections : visible).at(-1)?.id;
     for (const link of links) {
       if (link.hash === '#' + current) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -133,31 +133,5 @@
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  });
-
-  const copy = $('#copy');
-  let resetCopy;
-  copy.addEventListener('click', async () => {
-    const code = $('#bibtex code');
-    let done = false;
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      done = true;
-    } catch {
-      const text = document.createRange();
-      text.selectNodeContents(code);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(text);
-      done = document.execCommand('copy');
-      if (done) selection.removeAllRanges();
-    }
-    clearTimeout(resetCopy);
-    copy.querySelector('span').textContent = done ? 'Copied' : 'Select & copy';
-    if (done) copy.querySelector('use').setAttribute('href','#icon-check');
-    resetCopy = setTimeout(() => {
-      copy.querySelector('span').textContent = 'Copy BibTeX';
-      copy.querySelector('use').setAttribute('href','#icon-copy');
-    },2000);
   });
 })();
