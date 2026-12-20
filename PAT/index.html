@@ -2,53 +2,472 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PAT</title>
-  <meta name="description" content="PAT — Coming soon">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PAT: Persona-Augmented Training for Personalized LLMs</title>
+  <meta name="description" content="How can a language model stay true to a speaker’s persona? Explore the method, dialogue example, and results of Persona-Augmented Training.">
+  <meta name="theme-color" content="#faf9f5">
   <link rel="canonical" href="https://bitminhaosun.github.io/PAT/">
-  <link rel="icon" href="../assets/pat-64.png?v=2" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="../styles.css?v=fe2b340e85">
-  <style>
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      align-items: center;
-    }
-    main {
-      width: min(37rem, calc(100% - 3rem));
-      margin: 0 auto;
-      padding: 3rem 0;
-    }
-    .project-icon {
-      --pat-image: url("../assets/pat.png");
-      display: flex;
-      width: fit-content;
-      margin-bottom: 1.25rem;
-      cursor: zoom-in;
-    }
-    h1 { font-size: clamp(2.4rem, 8vw, 3.75rem); }
-    .release-status {
-      margin: 1rem 0 2rem;
-      font: italic 1.4rem/1.5 Georgia, "Times New Roman", serif;
-      color: var(--accent);
-    }
-    .paper-links {
-      border-top: 1px solid var(--line);
-      padding-top: 1.25rem;
-    }
-  </style>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/pat-64.png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="method.css">
+  <link rel="stylesheet" href="results.css">
+  <script defer src="method.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body>
-  <main id="pat">
-    <a class="project-icon pat-icon" href="../assets/pat.png" aria-label="View the full-size PAT mascot"><img src="../assets/pat.png" width="128" height="128" alt="PAT chameleon with a personalized speech bubble"></a>
-    <h1>PAT</h1>
-    <p class="release-status">Coming soon</p>
-    <nav class="paper-links" aria-label="Project links">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.5V20c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 5.9 0C17.2 4.6 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.6c0 .3.2.7.8.5A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.7 4C4.6 5.7 2 9.4 2 15a4.1 4.1 0 1 0 8.2 0c0-2.6-2.3-4.3-4.5-4 1-2.5 2.6-4 5.6-5.1zm11.2 0c-6.1 1.7-8.7 5.4-8.7 11a4.1 4.1 0 1 0 8.2 0c0-2.6-2.3-4.3-4.5-4 1-2.5 2.6-4 5.6-5.1z"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11"/></symbol>
+    <symbol id="icon-forward" viewBox="0 0 32 16"><path d="M1 8h29m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.5a1.4 1.4 0 0 1 2-1.2L21 11a1.3 1.3 0 0 1 0 2L8 20.7a1.4 1.4 0 0 1-2-1.2Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="icon-messages" viewBox="0 0 24 24"><path d="M4 3h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5.5 4v-4A2 2 0 0 1 2 11V5a2 2 0 0 1 2-2ZM20 8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2v3l-5-3H9m-3-11h6"/></symbol>
+    <symbol id="icon-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6m3-3v5l3 2"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="container bar-in">
+      <a class="brand" href="#top" aria-label="PAT, back to top"><img src="assets/pat-64.png" alt="" width="38" height="38">PAT</a>
+      <nav id="navigation" aria-label="Page sections">
+        <a href="#idea">Core Idea</a>
+        <a href="#method">Method</a>
+        <a href="#examples">Examples</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+      <a class="repo" href="https://github.com/BITMinhaoSun/PAT" target="_blank" rel="noopener" aria-label="PAT on GitHub"><svg class="ico"><use href="#icon-github"/></svg>GitHub<svg class="ico"><use href="#icon-open"/></svg></a>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div class="container hero">
+        <div class="identity">
+          <h1>
+            <span class="logo"><span class="word">PAT</span><img width="144" height="144" alt="" src="assets/pat.png" fetchpriority="high"></span>
+            <span class="title">Persona-Augmented Training<br>for <em>Personalized</em> LLMs</span>
+          </h1>
+          <p class="hook">PAT turns a speaker’s history into a persona token and teaches the LLM to use it to stay consistent across conversations.</p>
+          <ul class="authors" aria-label="Authors">
+            <li>Minhao Sun<sup>1</sup></li><li>Dongshuo Liu<sup>1</sup></li><li>Zhijing Wu<sup>1,†</sup></li>
+            <li>Xingbo Wang<sup>2</sup></li><li>Yan Yuan<sup>1</sup></li><li>Xian-Ling Mao<sup>1</sup></li>
+          </ul>
+          <div class="affils"><span><sup>1</sup> Beijing Institute of Technology</span><span><sup>2</sup> Zhejiang University</span><span><sup>†</sup> Corresponding author</span></div>
+          <div class="actions">
+            <a class="action primary" id="paper" href="#abstract"><svg class="ico"><use href="#icon-document"/></svg><span>Abstract</span></a>
+            <a class="action" href="https://github.com/BITMinhaoSun/PAT" target="_blank" rel="noopener" title="PAT source code"><svg class="ico"><use href="#icon-github"/></svg>GitHub</a>
+            <a class="action" href="https://huggingface.co/sunminhao/Pat" target="_blank" rel="noopener" title="Model weights coming soon"><span class="hug" aria-hidden="true">🤗</span> Hugging Face <small>Soon</small></a>
+            <a class="action" href="#bibtex"><svg class="ico"><use href="#icon-quote"/></svg>BibTeX</a>
+          </div>
+        </div>
+        <aside class="takeaway" aria-labelledby="core-title">
+          <h2 id="core-title" class="eyebrow"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.7 2C10.6 9 12 10.3 19 11.3c-7 1-8.4 2.5-9.3 9.4C8.7 13.8 7.2 12.3.5 11.3 7.2 10.3 8.7 9 9.7 2Zm9-2c.6 3.5 1.1 4.2 4.8 4.8-3.7.6-4.2 1.1-4.8 4.8-.6-3.7-1-4.2-4.8-4.8C17.7 4.2 18.1 3.5 18.7 0Z"/></svg> Core Takeaway</h2>
+          <ol class="process">
+            <li class="construct">
+              <svg class="concept" viewBox="0 0 72 72" aria-hidden="true">
+                <g stroke-linejoin="round" stroke-width="1.9" stroke="currentColor">
+                  <path fill="#5bc9b3" d="m6 46 30-15 30 15v4L36 65 6 50z"/>
+                  <path fill="#b2eddf" d="m6 46 30-15 30 15-30 15z"/>
+                  <path fill="#8cdec8" d="m6 34 30-15 30 15v4L36 53 6 38z"/>
+                  <path fill="#d1f6ec" d="m6 34 30-15 30 15-30 15z"/>
+                  <path fill="#84d7c2" d="M6 22 36 7l30 15v4L36 41 6 26z"/>
+                  <path fill="#edfffa" d="M6 22 36 7l30 15-30 15z"/>
+                  <path d="m22 21 15-7m-9 10 15-7m-9 10 10-5" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <div><h3>Construct <span>CHRP</span></h3><p>Encode the history and personal facts most relevant to the current message.</p></div>
+            </li>
+            <li class="understand">
+              <svg class="concept" viewBox="0 0 72 72" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                  <path fill="#e8e0ff" d="M10 20 36 6l26 14v31L36 66 10 51Z"/>
+                  <path fill="#c4b2f8" d="M62 20 36 34v32l26-15Z"/>
+                  <path fill="#f5f1ff" d="M10 20 36 6l26 14-26 14Z"/>
+                  <path fill="none" d="M23 13v30l26 15m0-45v30L23 58M10 36l26 14 26-14M23 13l26 14v31M49 13 23 27v31"/>
+                  <path fill="#8764e0" d="m23 27 13-7 13 7v16l-13 7-13-7Z"/>
+                  <path fill="#a586f1" d="m23 27 13 7v16l-13-7Z"/><path fill="#ccbbff" d="m23 27 13-7 13 7-13 7Z"/>
+                </g>
+              </svg>
+              <div><h3>Understand <span>OCR</span></h3><p>Teach the LLM to recover specific details from persona tokens.</p></div>
+            </li>
+            <li class="use">
+              <svg class="concept" viewBox="0 0 72 72" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M7 37Q36-2 65 37 36 76 7 37Z" fill="#ffe9cf"/>
+                  <circle cx="36" cy="37" r="14" fill="#ffb36d"/>
+                  <circle cx="36" cy="37" r="7" fill="#ca601d"/>
+                  <circle cx="40" cy="33" r="3" fill="#fff" stroke="none"/>
+                  <path fill="none" d="M36 14V6m14 11 4-7m-32 7-4-7m18 50v7m14-10 4 7m-32-7-4 7"/>
+                </g>
+              </svg>
+              <div><h3>Use <span>AS</span></h3><p>Steer attention toward persona tokens as the model generates a reply.</p></div>
+            </li>
+          </ol>
+          <div class="flow" aria-label="From history and persona through persona tokens to a personalized reply">
+            <span>History &amp; persona</span><svg class="ico"><use href="#icon-forward"/></svg>
+            <span>Persona tokens</span><svg class="ico"><use href="#icon-forward"/></svg>
+            <span>Reply</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="examples" class="container demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <div>
+          <p class="eyebrow"><svg class="ico"><use href="#icon-messages"/></svg> Interactive example <span>MSC · Session 4</span></p>
+          <h2 id="demo-title">Can the model stay true to its <em>persona?</em></h2>
+        </div>
+        <div class="player">
+          <button id="playback"><svg class="ico"><use href="#icon-play"/></svg><span>Play</span></button>
+          <button id="replay" aria-label="Replay example" title="Replay example"><svg class="ico"><use href="#icon-replay"/></svg></button>
+        </div>
+      </div>
+      <div class="scene" data-stage="3">
+        <div class="story">
+          <button class="line" data-step="0">
+            <span class="speaker"><svg class="ico"><use href="#icon-person"/></svg> Respondent’s persona</span>
+            <span>“<mark>I am vegan.</mark> I eat roasted veggies and fresh fruits. I know how to eat healthy.”</span>
+          </button>
+          <button class="line" data-step="1">
+            <span class="speaker"><svg class="ico"><use href="#icon-history"/></svg> Earlier conversation · Respondent</span>
+            <span>“I do not eat <mark>anything that comes from any animals.</mark>”</span>
+          </button>
+          <button class="line" data-step="2">
+            <span class="speaker"><svg class="ico"><use href="#icon-messages"/></svg> Current message · User</span>
+            <span>“I keep hearing the opposite from some of my teammates. They insist I need more animal protein!”</span>
+          </button>
+        </div>
+        <div class="answers">
+          <div class="answer conflict">
+            <h3>PPlug (baseline) <span><svg class="ico"><use href="#icon-cross"/></svg> Conflicts with persona</span></h3>
+            <p>“I’m sure you could get a lot of protein from beans. <mark>I’m not a vegetarian</mark>, but I do eat a lot of beans.”</p>
+          </div>
+          <div class="answer match">
+            <h3>PAT <span><svg class="ico"><use href="#icon-check"/></svg> Consistent with persona</span></h3>
+            <p>“I’m not sure I believe them. <mark>I’m a vegan</mark> and I feel great!”</p>
+          </div>
+        </div>
+      </div>
+      <p class="step-note" aria-live="polite">Both replies address protein. Only PAT preserves the speaker’s stated diet.</p>
+      <div class="demo-foot">
+        <div class="steps" role="group" aria-label="Example steps">
+          <button data-step="0"><span>01</span> Persona</button>
+          <button data-step="1"><span>02</span> History</button>
+          <button data-step="2"><span>03</span> Message</button>
+          <button data-step="3" aria-pressed="true"><span>04</span> Compare</button>
+        </div>
+        <span class="source">Source · Multi-Session Chat</span>
+      </div>
+    </section>
+
+    <section class="container numbers" aria-label="Key results on Multi-Session Chat">
+      <div><strong data-value="3.93">+3.93</strong><b>ROUGE-L points</b><span>vs. PPlug · Qwen3-8B</span></div>
+      <div><strong data-value="0.40">+0.40</strong><b>G-Eval points</b><span>vs. PPlug · Qwen3-8B</span></div>
+      <div><strong>4<small>/4</small></strong><b>Higher human ratings</b><span>vs. PALACE · Llama-2-7B-Chat</span></div>
+      <div><strong>3</strong><b>LLM backbones</b><span>Multi-Session Chat (MSC)</span></div>
+    </section>
+
+    <section class="band section" id="idea" aria-labelledby="idea-heading">
+      <div class="container">
+        <div class="headline">
+          <p class="eyebrow">01 <i></i> Core idea</p>
+          <h2 id="idea-heading">Building a persona is only <em>half the problem.</em></h2>
+          <p>A good reply depends on two things. The encoder has to preserve the right details, and the language model has to know how to read them.</p>
+        </div>
+        <div class="comparison">
+          <article>
+            <h3>Learning from replies alone</h3>
+            <div class="pipeline">
+              <span>History</span><i></i><span>Encoder</span><i></i><span>Frozen LLM</span><i></i><span>Reply</span>
+              <div class="supervise">Response loss</div>
+            </div>
+            <p>When the only feedback comes from the final reply, the encoder gets no direct signal about which personal facts to keep. The frozen LLM has no training in how to read its new input.</p>
+          </article>
+          <article>
+            <h3>Learning both skills with PAT</h3>
+            <div class="pipeline pat-flow">
+              <span>History</span><i></i><span>Encoder</span><i></i><span>LLM</span><i></i><span>Reply</span>
+              <b>CHRP</b><b>OCR</b><b>AS</b>
+            </div>
+            <p>PAT trains the encoder to connect a speaker’s history to a relevant reply. It then trains the LLM to recover personal facts. At inference, attention steering helps the LLM use those facts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-heading">
+      <div class="headline">
+        <p class="eyebrow">02 <i></i> Method</p>
+        <h2 id="method-heading">From past conversations to <em>personalized replies</em></h2>
+        <p>Two training stages build and interpret persona tokens. A third step guides attention during generation.</p>
+      </div>
+<div class="pm" data-method>
+  <div class="pm-tabs" role="tablist" aria-label="PAT stages">
+    <button type="button" id="pm-btn-chrp" role="tab" aria-controls="pm-chrp" aria-selected="true">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 8h3c7 0 4 10 11 10h6M6 28h3c7 0 4-10 11-10"/><circle cx="6" cy="8" r="3"/><circle cx="6" cy="28" r="3"/><rect x="24" y="13" width="9" height="10" rx="2"/></svg>
+      <span><small>Training 1</small><b>CHRP</b><span class="pm-verb">Construct</span></span>
+    </button>
+    <button type="button" id="pm-btn-ocr" role="tab" aria-controls="pm-ocr" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 8q8-3 15 2 8-5 15-2v20q-8-3-15 2-7-5-15-2ZM18 10v20M8 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg>
+      <span><small>Training 2</small><b>OCR</b><span class="pm-verb">Interpret</span></span>
+    </button>
+    <button type="button" id="pm-btn-as" role="tab" aria-controls="pm-as" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12V6a2 2 0 0 1 2-2h6m12 0h6a2 2 0 0 1 2 2v6m0 12v6a2 2 0 0 1-2 2h-6m-12 0H6a2 2 0 0 1-2-2v-6"/><circle cx="18" cy="18" r="8"/><circle cx="18" cy="18" r="2"/></svg>
+      <span><small>Inference</small><b>AS</b><span class="pm-verb">Steer</span></span>
+    </button>
+  </div>
+
+  <div class="pm-panel" id="pm-chrp" role="tabpanel" aria-labelledby="pm-btn-chrp" tabindex="0">
+    <div class="pm-copy">
+      <h3>Contrastive History-Response Pretraining</h3>
+      <p>The current message guides how the encoder and pooling module combine a speaker’s past conversations and profile into one persona token.</p>
+      <p>On ConvAI2, the training objective pulls that token closer to the correct reply and pushes it away from 19 other replies.</p>
+    </div>
+    <figure class="pm-graphic pm-contrast">
+      <div class="pm-flow">
+        <div class="pm-sources">
+          <div>
+            <svg viewBox="0 0 50 38" aria-hidden="true"><rect x="12" y="3" width="34" height="23" rx="4"/><rect x="5" y="11" width="34" height="23" rx="4"/><circle cx="15" cy="20" r="2.6"/><path d="M10 28c1-5 9-5 10 0m4-8h9m-9 6h6"/></svg>
+            Speaker records
+          </div>
+          <div>
+            <svg viewBox="0 0 50 38" aria-hidden="true"><path d="M11 4h27q6 0 6 6v13q0 6-6 6H24l-10 6v-6h-3q-6 0-6-6V10q0-6 6-6Z"/><path d="M14 14h21m-21 6h15"/></svg>
+            Current input
+          </div>
+        </div>
+        <svg class="pm-merge" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 49 C64 49 30 100 78 100 H97 M0 151 C64 151 30 100 78 100 M89 94l8 6-8 6"/>
+        </svg>
+        <svg class="pm-map" viewBox="0 0 294 202" role="img" aria-label="In embedding space, the persona token moves toward the correct reply and away from the 19 distractors.">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <ellipse cx="146" cy="101" rx="103" ry="78" opacity=".18" stroke-dasharray="3 4"/>
+            <ellipse cx="146" cy="101" rx="73" ry="50" opacity=".22" stroke-dasharray="3 4"/>
+            <ellipse cx="146" cy="101" rx="53" ry="33" fill="#d6f1e9" stroke-opacity=".23"/>
+          </g>
+          <g class="pm-neg">
+            <circle cx="31" cy="73" r="5"/><circle cx="15" cy="120" r="5"/><circle cx="65" cy="122" r="5"/>
+            <circle cx="42" cy="146" r="5"/><circle cx="95" cy="172" r="5"/><circle cx="127" cy="189" r="5"/>
+            <circle cx="173" cy="159" r="5"/><circle cx="194" cy="181" r="5"/><circle cx="220" cy="153" r="5"/>
+            <circle cx="272" cy="134" r="5"/><circle cx="256" cy="93" r="5"/><circle cx="285" cy="79" r="5"/>
+            <circle cx="251" cy="52" r="5"/><circle cx="214" cy="36" r="5"/><circle cx="186" cy="13" r="5"/>
+            <circle cx="154" cy="36" r="5"/><circle cx="126" cy="14" r="5"/><circle cx="84" cy="39" r="5"/>
+            <circle cx="56" cy="24" r="5"/>
+          </g>
+          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <rect x="110" y="91" width="20" height="20" rx="4" fill="currentColor"/>
+            <path d="M116 96v10m4-10v10m4-10v10" stroke="#fff" stroke-width="1.5"/>
+            <path d="M138 101h19m-5-5 5 5-5 5" fill="none"/>
+            <circle cx="174" cy="101" r="9" fill="#fff" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="pm-key"><span>Persona token</span><span>Correct reply</span><span>19 distractors</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="pm-panel" id="pm-ocr" role="tabpanel" aria-labelledby="pm-btn-ocr" tabindex="0" hidden>
+    <div class="pm-copy">
+      <h3>Omni-persona Character Recognition</h3>
+      <p>The LLM learns to read a persona token in two ways. It answers questions about a person’s records and reconstructs individual profile statements.</p>
+      <p>The encoder and pooling module stay frozen. Only the LLM’s LoRA parameters change.</p>
+    </div>
+    <figure class="pm-graphic pm-qa">
+      <figcaption>
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M7 14 6 3l10 6q4-1 8 0l10-6-1 11c6 9-1 18-13 18S1 23 7 14Z"/><path d="M14 18v2m12-2v2m-7 2h2l-1 1Zm-4 4q3 1 4-2 1 3 4 2M2 21l7 1m-7 5 7-2m29-4-7 1m7 5-7-2"/></svg>
+        Illustrative example · A cat named BERT
+      </figcaption>
+      <div><strong><span>Q</span> Persona question answering</strong>
+        <p>What pet does the user have?</p>
+        <p>The user has a <em>cat named BERT</em>.</p>
+      </div>
+      <div><strong><span>P</span> Persona reconstruction</strong>
+        <p>Reconstruct the trait from its token.</p>
+        <p>I have a <em>cat named BERT</em>.</p>
+      </div>
+    </figure>
+  </div>
+
+  <div class="pm-panel" id="pm-as" role="tabpanel" aria-labelledby="pm-btn-as" tabindex="0" hidden>
+    <div class="pm-copy">
+      <h3>Attention Steering</h3>
+      <p>In Multi-Session Chat, PAT builds separate persona tokens for the user and the chatbot. Selected attention heads give both tokens more weight during generation.</p>
+      <p>Lowering α scales down attention to the other tokens. The model then normalizes each row so its weights sum to one.</p>
+    </div>
+    <figure class="pm-graphic pm-steer">
+      <figcaption>Illustrative attention weights for one head</figcaption>
+      <table class="pm-heat" aria-label="Attention weights before and after steering">
+        <thead><tr><td></td><th scope="col">User</th><th scope="col">Bot</th><th scope="col">What</th><th scope="col">pet</th><th scope="col">…</th><th scope="col">?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Before</th><td>0.06</td><td>0.04</td><td>0.16</td><td>0.34</td><td>0.28</td><td>0.12</td></tr>
+          <tr><th scope="row">After</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="pm-adjust">
+        <label for="pm-alpha">Scaling factor <output for="pm-alpha">α = 0.01</output></label>
+        <input id="pm-alpha" type="range" min="-4" max="0" step=".05" value="-2" aria-valuetext="0.01">
+        <div><span>Stronger steering</span><span>Off</span></div>
+      </div>
+    </figure>
+  </div>
+</div>
+      <figure id="figure-1" class="framework-figure">
+        <a class="figure-link" id="original" href="assets/framework.png" aria-haspopup="dialog" aria-controls="framework">
+          <img src="assets/framework.png" width="2450" height="1478" alt="PAT framework for one speaker. CHRP builds a persona token, OCR teaches the LLM to recover personal facts, and AS steers attention toward the token.">
+          <span>Enlarge figure <svg class="ico" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+        </a>
+        <figcaption><strong>Figure 1. The PAT framework.</strong> The diagram shows one speaker. On MSC, the same encoder builds separate persona tokens for the user and the chatbot.</figcaption>
+      </figure>
+      <dialog id="framework" aria-label="Figure 1. Original PAT framework">
+        <form method="dialog"><strong>Figure 1 · PAT framework</strong><button aria-label="Close figure" autofocus><svg class="ico"><use href="#icon-cross"/></svg></button></form>
+        <div class="image-scroll"><button class="zoom" aria-label="Zoom figure" aria-pressed="false"><img src="assets/framework.png" loading="lazy" width="2450" height="1478" alt="Diagram of one speaker’s persona token. CHRP trains the encoder and aggregation module. OCR trains the LLM to recover facts and AS steers attention during inference."></button></div>
+        <p>The diagram shows one speaker. On MSC, the same encoder builds separate persona tokens for the user and the chatbot.</p>
+      </dialog>
+    </section>
+
+    <section class="section band" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="headline">
+          <p class="eyebrow">03 <i></i> Results</p>
+          <h2 id="results-heading">How well does PAT <em>personalize replies?</em></h2>
+          <p>On MSC with Qwen3-8B, PAT raises ROUGE-L from 17.10 to 21.03 and the G-Eval consistency score from 3.72 to 4.12 compared with PPlug.</p>
+        </div>
+<div class="pat-results">
+  <div class="res-top">
+    <h3>Multi-Session Chat</h3>
+    <div class="res-models" role="group" aria-label="Compare methods on the same backbone" hidden>
+      <button type="button" data-model="qwen" aria-pressed="true">Qwen3-8B</button>
+      <button type="button" data-model="llama" aria-pressed="false">Llama-2-7B-Chat</button>
+      <button type="button" data-model="glm" aria-pressed="false">ChatGLM-6B</button>
+    </div>
+  </div>
+
+  <figure class="res-main" hidden>
+    <figcaption>
+      <span class="res-key"><span data-reference>PPlug</span><span>PAT</span></span>
+      <span>Sessions 2–5 · Higher is better</span>
+    </figcaption>
+    <div class="res-plot" aria-live="polite" aria-atomic="true"></div>
+    <p class="res-note">BLEU and ROUGE-L measure overlap with the reference response on a 0–100 scale. G-Eval rates consistency on a 1–5 scale.</p>
+  </figure>
+
+  <details class="res-full">
+    <summary>All MSC results <span>Table 1</span></summary>
+    <div class="res-table-wrap" tabindex="0" role="region" aria-label="All MSC results by method and backbone">
+      <table class="res-msc" aria-label="Automatic evaluation on MSC">
+        <thead>
+          <tr><th scope="col">Method</th><th scope="col">Backbone</th><th scope="col">BLEU-1</th><th scope="col">BLEU-2</th><th scope="col">BLEU-3</th><th scope="col">ROUGE-L</th><th scope="col">G-Eval</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">BlenderBot</th><td>—</td><td>—</td><td>4.91</td><td>1.53</td><td>16.05</td><td>—</td></tr>
+          <tr><th scope="row">HAHT</th><td>—</td><td>—</td><td>5.10</td><td>1.59</td><td>16.58</td><td>—</td></tr>
+          <tr><th scope="row">No history<sup>†</sup></th><td>Qwen3-8B</td><td>12.53</td><td>3.45</td><td>0.70</td><td>11.12</td><td>2.68</td></tr>
+          <tr><th scope="row">All history<sup>†</sup></th><td>Qwen3-8B</td><td>14.57</td><td>4.58</td><td>1.56</td><td>13.35</td><td>3.11</td></tr>
+          <tr><th scope="row">CPD</th><td>—</td><td>12.45</td><td>4.41</td><td>—</td><td>12.14</td><td>—</td></tr>
+          <tr data-baseline="glm"><th scope="row">PALACE<sup>†</sup></th><td>ChatGLM-6B</td><td>20.17</td><td>7.92</td><td>2.73</td><td>20.27</td><td>3.97</td></tr>
+          <tr data-baseline="llama"><th scope="row">PALACE<sup>†</sup></th><td>Llama-2-7B-Chat</td><td>21.04</td><td>8.31</td><td>2.70</td><td>18.98</td><td>3.94</td></tr>
+          <tr data-baseline="qwen"><th scope="row">PPlug<sup>†</sup></th><td>Qwen3-8B</td><td>18.44</td><td>6.15</td><td>1.79</td><td>17.10</td><td>3.72</td></tr>
+          <tr><th scope="row">StreamingDialogue</th><td>—</td><td>19.33</td><td>—</td><td>—</td><td>15.86</td><td>—</td></tr>
+          <tr><th scope="row">LD-Agent<sup>†</sup></th><td>—</td><td>19.54</td><td>7.31</td><td>2.51</td><td>18.44</td><td>3.84</td></tr>
+          <tr data-pat="glm"><th scope="row">PAT</th><td>ChatGLM-6B</td><td>21.49</td><td>8.20</td><td>2.59</td><td>20.58</td><td>3.99</td></tr>
+          <tr data-pat="llama"><th scope="row">PAT</th><td>Llama-2-7B-Chat</td><td>21.16</td><td>8.32</td><td><strong>2.94</strong></td><td>20.24</td><td>4.03</td></tr>
+          <tr data-pat="qwen"><th scope="row">PAT</th><td>Qwen3-8B</td><td><strong>21.85</strong></td><td><strong>8.56</strong></td><td>2.85</td><td><strong>21.03</strong></td><td><strong>4.12</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="res-note"><sup>†</sup> Reproduced baselines. PAT scores average three decoding runs from one checkpoint. Dashes indicate unreported entries.</p>
+  </details>
+
+  <div class="res-pair">
+    <div>
+      <h3>Human evaluation</h3>
+      <p>Six annotators rated 60 MSC dialogues on a 0–5 scale. Both systems used Llama-2-7B-Chat. Annotators saw the replies in random order with system names hidden.</p>
+      <figure class="res-human">
+        <figcaption>
+          <span class="res-key"><span>PALACE</span><span>PAT</span></span>
+          <span>Mean rating · Table 2</span>
+        </figcaption>
+        <div class="res-ratings">
+          <div><span>Fluency</span><b>3.82</b><b>4.04</b></div>
+          <div><span>Consistency</span><b>3.75</b><b>3.94</b></div>
+          <div><span>Sensibleness</span><b>3.89</b><b>4.08</b></div>
+          <div><span>Engagingness</span><b>3.67</b><b>3.92</b></div>
+        </div>
+      </figure>
+    </div>
+    <div>
+      <h3>Beyond dialogue</h3>
+      <p>We trained Flan-T5-XXL (11B) separately for each LaMP task, from writing personalized headlines and paper titles to paraphrasing tweets.</p>
+      <div class="res-table-wrap">
+        <table class="res-lamp" aria-label="Personalized text generation on LaMP">
+          <thead><tr><th scope="col">Task</th><th scope="col">Metric</th><th scope="col">None</th><th scope="col">Retrieval</th><th scope="col">PPlug</th><th scope="col">PAT</th></tr></thead>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="2">LaMP-4 <span>Headline</span></th><th scope="row">R-1</th><td>0.173</td><td>0.207</td><td>0.216</td><td>0.219</td></tr>
+            <tr><th scope="row">R-L</th><td>0.157</td><td>0.188</td><td>0.197</td><td>0.201</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="2">LaMP-5 <span>Title</span></th><th scope="row">R-1</th><td>0.472</td><td>0.480</td><td>0.487</td><td>0.492</td></tr>
+            <tr><th scope="row">R-L</th><td>0.419</td><td>0.429</td><td>0.435</td><td>0.439</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="2">LaMP-7 <span>Tweet</span></th><th scope="row">R-1</th><td>0.454</td><td>0.468</td><td>0.536</td><td>0.541</td></tr>
+            <tr><th scope="row">R-L</th><td>0.401</td><td>0.416</td><td>0.484</td><td>0.490</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="res-note">Table 6 · R-1 and R-L denote ROUGE-1 and ROUGE-L (0–1). None omits user history. Retrieval uses RSPG-Post.</p>
+    </div>
+  </div>
+</div>
+      </div>
+    </section>
+    <section class="section container" id="abstract" aria-labelledby="paper-heading">
+      <div class="headline">
+        <p class="eyebrow">04 <i></i> Paper</p>
+        <h2 id="paper-heading">Abstract</h2>
+      </div>
+      <div class="paper-content">
+        <p class="abstract">Personalized Large Language Models (LLMs) aim to align model outputs with individual preferences, personal information, and prior interactions. Persona-embedding methods support this goal by encoding historical interactions, explicit persona statements, or both into continuous representations that condition a frozen LLM. Existing approaches, however, often optimize the persona embedder only indirectly through the LLM's response-generation loss, without an objective that explicitly constrains the representations to preserve persona-relevant information. Moreover, a frozen LLM is not explicitly trained to interpret the learned continuous embeddings. We propose <strong>Persona-Augmented Training</strong> (PAT), which comprises two training components and one inference-time mechanism. Contrastive History-Response Pretraining directly trains query-conditioned persona representations, while Omni-persona Character Recognition trains the LLM to recover their fine-grained persona information. PASTA-based Attention Steering increases the relative attention assigned to persona tokens during inference. We evaluate PAT with three LLM backbones on Multi-Session Chat (MSC) and conduct complementary response-ranking and personalized-generation experiments using data from ConvAI2 and LaMP. On MSC, PAT obtains higher mean scores than the compared methods on most reported automatic metrics and all four human-evaluation dimensions. Experiments on LaMP assess PAT's applicability beyond dialogue.</p>
+        <aside class="contributions">
+          <h3>Contributions</h3>
+          <h4>Learning to encode and read a persona</h4>
+          <p>PAT gives the encoder feedback about response relevance and teaches the LLM to recover facts from the resulting representation.</p>
+          <h4>Testing the role of personal information</h4>
+          <p>Generation experiments evaluate the two training stages. In ConvAI2 response ranking, matching a persona to the right speaker improves ranking even when dialogue history stays fixed.</p>
+        </aside>
+      </div>
+      <div id="bibtex">
+        <div class="bib-head"><h2>BibTeX</h2><button class="action" id="copy"><svg class="ico"><use href="#icon-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+        <pre tabindex="0"><code>@unpublished{sunPAT,
+  title  = {{PAT}: Persona-Augmented Training for Personalized {LLMs}},
+  author = {Sun, Minhao and Liu, Dongshuo and Wu, Zhijing and
+            Wang, Xingbo and Yuan, Yan and Mao, Xian-Ling},
+  note   = {Manuscript}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <a class="brand" href="#top"><img src="assets/pat-64.png" width="38" height="38" alt="">PAT</a>
+      <a href="https://bitminhaosun.github.io/">Minhao Sun <svg class="ico"><use href="#icon-open"/></svg></a>
+      <a id="paper-footer" href="#abstract">Abstract</a>
       <a href="https://github.com/BITMinhaoSun/PAT">GitHub</a>
       <a href="https://huggingface.co/sunminhao/Pat">Hugging Face</a>
-    </nav>
-  </main>
+      <a href="#top" class="back">Back to top <svg class="ico"><use href="#icon-up"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>
